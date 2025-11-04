@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>超级任务管理系统</title>
+    <meta name="description" content="AI驱动的智能任务管理应用，帮助您高效规划和完成任务" />
+    <meta name="keywords" content="任务管理,AI助手,效率工具,时间管理,项目管理" />
+    <meta name="author" content="超级任务管理系统" />
+    
+    <!-- PWA相关 -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1890ff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="任务管理" />
+    
+    <!-- 移动端优化 -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#1890ff" />
+    <meta name="msapplication-tap-highlight" content="no" />
+
+    <!-- 开发环境：在应用引导前主动注销已注册的 Service Worker 并清理缓存，避免加载旧构件导致 React/HMR 异常 -->
+    <script type="module">
+      if (import.meta.env && import.meta.env.DEV) {
+        (async () => {
+          try {
+            if ('serviceWorker' in navigator) {
+              const regs = await navigator.serviceWorker.getRegistrations();
+              for (const reg of regs) {
+                await reg.unregister();
+              }
+            }
+          } catch (e) {
+            console.warn('[DEV] Service Worker unregister failed', e);
+          }
+          try {
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.map((k) => caches.delete(k)));
+            }
+          } catch (e) {
+            console.warn('[DEV] Cache clear failed', e);
+          }
+          console.log('[DEV] SW unregistered and caches cleared before app bootstrap');
+        })();
+      }
+    </script>
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script type="module">
+      if (import.meta.hot?.on) {
+        import.meta.hot.on('vite:error', (error) => {
+          if (error.err) {
+            console.error(
+              [error.err.message, error.err.frame].filter(Boolean).join('\n'),
+            )
+          }
+        })
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
